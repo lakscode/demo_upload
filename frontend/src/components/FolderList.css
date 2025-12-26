@@ -1,0 +1,278 @@
+.folder-list {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  height: fit-content;
+}
+
+.folder-list-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.folder-list-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.folder-count {
+  background: #f3f4f6;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.folder-search {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f9fafb;
+}
+
+.folder-search svg {
+  width: 20px;
+  height: 20px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.folder-search input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 14px;
+  outline: none;
+  color: #374151;
+}
+
+.folder-search input::placeholder {
+  color: #9ca3af;
+}
+
+.folder-list-loading {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.loading-spinner-large {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.folder-list-loading p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.folder-error {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.folder-error p {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.folder-error button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.folder-error button:hover {
+  background: #5a6fd6;
+}
+
+.folder-items {
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+}
+
+.folder-empty {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.folder-empty svg {
+  width: 48px;
+  height: 48px;
+  color: #d1d5db;
+  margin-bottom: 16px;
+}
+
+.folder-empty p {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 0;
+}
+
+.folder-item {
+  padding: 16px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.folder-item:hover {
+  background: #f9fafb;
+}
+
+.folder-item.selected {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-left: 3px solid #667eea;
+}
+
+.folder-item-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.folder-item-icon svg {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+
+.folder-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.folder-item-content h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.meta-item svg {
+  width: 14px;
+  height: 14px;
+}
+
+.folder-main-lease {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.main-lease-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.main-lease-name {
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-item-arrow {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.folder-item-arrow svg {
+  width: 20px;
+  height: 20px;
+  color: #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.folder-item:hover .folder-item-arrow svg {
+  color: #667eea;
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .folder-list {
+    border-radius: 0;
+  }
+
+  .folder-list-header {
+    padding: 16px;
+  }
+
+  .folder-search {
+    padding: 12px 16px;
+  }
+
+  .folder-item {
+    padding: 14px 16px;
+  }
+
+  .folder-item-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .folder-item-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .folder-item-arrow {
+    display: none;
+  }
+}

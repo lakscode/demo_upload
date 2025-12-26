@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(npm install:*)",
+      "Bash(pushd:*)",
+      "Bash(popd:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(npm start)",
+      "Bash(rm:*)"
+    ]
+  }
+}
