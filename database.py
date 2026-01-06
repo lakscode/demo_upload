@@ -199,10 +199,11 @@ def create_lease_file(
     stored_path: str,
     file_size: int,
     is_main_lease: bool,
-    uploaded_by: str
+    uploaded_by: str,
+    document_type: str = 'other'
 ) -> str:
     """Create a new lease file record."""
-    logger.info(f"Entering create_lease_file(original_filename={original_filename}, folder_id={folder_id}, is_main_lease={is_main_lease})")
+    logger.info(f"Entering create_lease_file(original_filename={original_filename}, folder_id={folder_id}, is_main_lease={is_main_lease}, document_type={document_type})")
     try:
         file_doc = {
             'folder_id': ObjectId(folder_id),
@@ -211,6 +212,7 @@ def create_lease_file(
             'stored_path': stored_path,
             'file_size': file_size,
             'is_main_lease': is_main_lease,
+            'document_type': document_type,
             'uploaded_by': uploaded_by,
             'created_at': datetime.utcnow(),
             'updated_at': datetime.utcnow()

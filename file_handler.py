@@ -60,6 +60,32 @@ def generate_stored_filename(original_filename: str) -> str:
     return stored_filename
 
 
+def detect_document_type(filename: str) -> str:
+    """
+    Detect document type from filename.
+    Returns: 'amendment', 'letter', or 'other'
+    """
+    logger.debug(f"Entering detect_document_type(filename={filename})")
+    filename_lower = filename.lower()
+
+    # Check for amendment keywords
+    amendment_keywords = ['amendment', 'amend', 'addendum', 'modification', 'extension', 'renewal']
+    for keyword in amendment_keywords:
+        if keyword in filename_lower:
+            logger.debug(f"Detected document type: amendment (keyword: {keyword})")
+            return 'amendment'
+
+    # Check for letter keywords
+    letter_keywords = ['letter', 'correspondence', 'notice', 'memo', 'memorandum', 'consent', 'estoppel', 'snda', 'subordination']
+    for keyword in letter_keywords:
+        if keyword in filename_lower:
+            logger.debug(f"Detected document type: letter (keyword: {keyword})")
+            return 'letter'
+
+    logger.debug("Detected document type: other")
+    return 'other'
+
+
 def copy_file_to_storage(source_path: str, folder_name: str, stored_filename: str) -> str:
     """
     Copy file from source to upload folder.
@@ -135,6 +161,7 @@ def process_lease_folder(folder_path: str, folder_name: str, uploaded_by: str) -
         for file_info in files:
             is_main = file_info['filename'] == main_lease_filename
             stored_filename = generate_stored_filename(file_info['filename'])
+            document_type = 'main_lease' if is_main else detect_document_type(file_info['filename'])
 
             # Copy file to storage
             stored_path = copy_file_to_storage(
@@ -151,16 +178,18 @@ def process_lease_folder(folder_path: str, folder_name: str, uploaded_by: str) -
                 stored_path=stored_path,
                 file_size=file_info['size'],
                 is_main_lease=is_main,
-                uploaded_by=uploaded_by
+                uploaded_by=uploaded_by,
+                document_type=document_type
             )
-            logger.info(f"Saved file record to database: {file_info['filename']} (ID: {file_id}, is_main: {is_main})")
+            logger.info(f"Saved file record to database: {file_info['filename']} (ID: {file_id}, is_main: {is_main}, document_type: {document_type})")
 
             processed_files.append({
                 'file_id': file_id,
                 'original_filename': file_info['filename'],
                 'stored_filename': stored_filename,
                 'size': file_info['size'],
-                'is_main_lease': is_main
+                'is_main_lease': is_main,
+                'document_type': document_type
             })
 
         logger.info(f"Successfully processed folder '{folder_name}' with {len(processed_files)} files")
@@ -321,6 +350,11 @@ def get_folder_details(folder_name: str) -> dict:
         logger.info(f"Successfully retrieved folder details: {folder_name} (total files: {len(files)})")
         logger.debug("Exiting get_folder_details()")
 
+        # Categorize sub_files by document_type
+        amendments = [f for f in sub_files if f.get('document_type') == 'amendment']
+        letters = [f for f in sub_files if f.get('document_type') == 'letter']
+        other_files = [f for f in sub_files if f.get('document_type', 'other') not in ['amendment', 'letter']]
+
         return {
             'success': True,
             'folder_id': folder_id,
@@ -333,10 +367,29 @@ def get_folder_details(folder_name: str) -> dict:
                 'size': main_lease['file_size'],
                 'stored_path': main_lease['stored_path']
             } if main_lease else None,
+            'amendments': [{
+                'filename': f['original_filename'],
+                'size': f['file_size'],
+                'stored_path': f['stored_path'],
+                'document_type': 'amendment'
+            } for f in amendments],
+            'letters': [{
+                'filename': f['original_filename'],
+                'size': f['file_size'],
+                'stored_path': f['stored_path'],
+                'document_type': 'letter'
+            } for f in letters],
+            'other_documents': [{
+                'filename': f['original_filename'],
+                'size': f['file_size'],
+                'stored_path': f['stored_path'],
+                'document_type': f.get('document_type', 'other')
+            } for f in other_files],
             'sub_files': [{
                 'filename': f['original_filename'],
                 'size': f['file_size'],
-                'stored_path': f['stored_path']
+                'stored_path': f['stored_path'],
+                'document_type': f.get('document_type', 'other')
             } for f in sub_files],
             'total_files': len(files)
         }
@@ -359,13 +412,24 @@ def list_all_folders() -> dict:
             files = get_files_by_folder(folder_id)
             main_lease = get_main_lease_file(folder_id)
 
+            # Determine source category based on source_path
+            source_path = folder.get('source_path', '')
+            if 'input_files_new' in source_path:
+                source_category = 'new'
+            elif 'input_files' in source_path:
+                source_category = 'old'
+            else:
+                source_category = 'unknown'
+
             folder_list.append({
                 'folder_id': folder_id,
                 'folder_name': folder['folder_name'],
                 'total_files': len(files),
                 'main_lease': main_lease['original_filename'] if main_lease else None,
                 'uploaded_by': folder['uploaded_by'],
-                'created_at': folder['created_at'].isoformat()
+                'created_at': folder['created_at'].isoformat(),
+                'source_path': source_path,
+                'source_category': source_category
             })
 
         logger.info(f"Successfully listed {len(folder_list)} folders")

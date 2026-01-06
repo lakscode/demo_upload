@@ -15,6 +15,7 @@ export interface LeaseFile {
   filename: string;
   size: number;
   stored_path: string;
+  document_type?: 'amendment' | 'letter' | 'other' | 'main_lease';
 }
 
 export interface FolderSummary {
@@ -24,6 +25,8 @@ export interface FolderSummary {
   main_lease: string | null;
   uploaded_by: string;
   created_at: string;
+  source_path?: string;
+  source_category?: 'new' | 'old' | 'unknown';
 }
 
 export interface FolderDetails {
@@ -34,6 +37,9 @@ export interface FolderDetails {
   uploaded_by: string;
   created_at: string;
   main_lease: LeaseFile | null;
+  amendments: LeaseFile[];
+  letters: LeaseFile[];
+  other_documents: LeaseFile[];
   sub_files: LeaseFile[];
   total_files: number;
   error?: string;

@@ -195,17 +195,73 @@ const FolderDetails: React.FC<FolderDetailsProps> = ({ folderName, onClose }) =>
           </div>
         )}
 
-        {details.sub_files && details.sub_files.length > 0 && (
-          <div className="sub-files-section">
+        {details.amendments && details.amendments.length > 0 && (
+          <div className="sub-files-section amendments-section">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+              Amendments ({details.amendments.length})
+            </h3>
+            <div className="files-grid">
+              {details.amendments.map((file, index) => (
+                <div key={index} className="file-card amendment">
+                  <div className="file-card-icon">
+                    {getFileIcon(file.filename)}
+                  </div>
+                  <div className="file-card-info">
+                    <h4>{file.filename}</h4>
+                    <span className="file-size">{formatFileSize(file.size)}</span>
+                  </div>
+                  <div className="file-card-badge amendment-badge">
+                    <span>Amendment</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {details.letters && details.letters.length > 0 && (
+          <div className="sub-files-section letters-section">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              Letters & Correspondence ({details.letters.length})
+            </h3>
+            <div className="files-grid">
+              {details.letters.map((file, index) => (
+                <div key={index} className="file-card letter">
+                  <div className="file-card-icon">
+                    {getFileIcon(file.filename)}
+                  </div>
+                  <div className="file-card-info">
+                    <h4>{file.filename}</h4>
+                    <span className="file-size">{formatFileSize(file.size)}</span>
+                  </div>
+                  <div className="file-card-badge letter-badge">
+                    <span>Letter</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {details.other_documents && details.other_documents.length > 0 && (
+          <div className="sub-files-section other-section">
             <h3>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14,2 14,8 20,8" />
               </svg>
-              Related Documents ({details.sub_files.length})
+              Other Documents ({details.other_documents.length})
             </h3>
             <div className="files-grid">
-              {details.sub_files.map((file, index) => (
+              {details.other_documents.map((file, index) => (
                 <div key={index} className="file-card">
                   <div className="file-card-icon">
                     {getFileIcon(file.filename)}
